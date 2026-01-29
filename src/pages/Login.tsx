@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { Lock, User } from 'lucide-react';
 
 const Login: React.FC = () => {
-    const [username, setUsername] = useState('emilys'); // Default for demo convenience or empty
-    const [password, setPassword] = useState('emilyspass');
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
     const dispatch = useAppDispatch();
     const { loading, error, token } = useAppSelector((state) => state.auth);
     const navigate = useNavigate();

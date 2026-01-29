@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAppSelector, useAppDispatch } from '../hooks/redux';
-import { removeFromCart, incrementQuantity, decrementQuantity, clearCart } from '../features/cart/cartSlice';
+import { removeFromCart, incrementQuantity, decrementQuantity } from '../features/cart/cartSlice';
 import { Trash2, Plus, Minus, ArrowLeft } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -11,14 +11,7 @@ const Cart: React.FC = () => {
 
     const handleCheckout = () => {
         if (items.length === 0) return;
-
-        // Simulate checkout process
-        const confirmed = window.confirm(`Proceed to checkout for $${totalPrice.toFixed(2)}?`);
-        if (confirmed) {
-            alert('Order placed successfully! Thank you for your purchase.');
-            dispatch(clearCart());
-            navigate('/');
-        }
+        navigate('/checkout');
     };
 
     if (items.length === 0) {

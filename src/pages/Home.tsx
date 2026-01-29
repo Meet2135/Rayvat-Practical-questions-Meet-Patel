@@ -55,20 +55,24 @@ const Home: React.FC = () => {
                         >
                             All Products
                         </button>
-                        {categories.map((cat: any) => (
-                            <button
-                                key={cat.slug || cat} // Handle if cat is string or object
-                                onClick={() => handleCategoryClick(cat.slug || cat)}
-                                className={cn(
-                                    "w-full text-left px-3 py-2 rounded-md text-sm transition-colors capitalize",
-                                    (selectedCategory === (cat.slug || cat))
-                                        ? "bg-indigo-100 text-indigo-800 font-medium"
-                                        : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-                                )}
-                            >
-                                {cat.name || cat}
-                            </button>
-                        ))}
+                        {categories.map((cat) => {
+                            const slug = typeof cat === 'string' ? cat : cat.slug;
+                            const name = typeof cat === 'string' ? cat : cat.name;
+                            return (
+                                <button
+                                    key={slug}
+                                    onClick={() => handleCategoryClick(slug)}
+                                    className={cn(
+                                        "w-full text-left px-3 py-2 rounded-md text-sm transition-colors capitalize",
+                                        (selectedCategory === slug)
+                                            ? "bg-indigo-100 text-indigo-800 font-medium"
+                                            : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                                    )}
+                                >
+                                    {name}
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>
             </aside>
@@ -78,7 +82,11 @@ const Home: React.FC = () => {
                 {/* Header */}
                 <div className="mb-6 flex justify-between items-center">
                     <h1 className="text-2xl font-bold text-gray-900 capitalize">
-                        {selectedCategory ? (categories.find((c: any) => c.slug === selectedCategory)?.name || selectedCategory) : 'All Products'}
+                        {(() => {
+                            if (!selectedCategory) return 'All Products';
+                            const found = categories.find(c => (typeof c === 'string' ? c : c.slug) === selectedCategory);
+                            return found ? (typeof found === 'string' ? found : found.name) : selectedCategory;
+                        })()}
                     </h1>
                     <span className="text-gray-500 text-sm">{total} products found</span>
                 </div>

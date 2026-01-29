@@ -9,7 +9,7 @@ interface User {
     lastName: string;
     gender: string;
     image: string;
-    token: string;
+    accessToken: string;
 }
 
 interface AuthState {
@@ -20,11 +20,21 @@ interface AuthState {
 }
 
 // Check localStorage for existing token/user on app start
-const storedUser = localStorage.getItem('user');
 const storedToken = localStorage.getItem('token');
+let storedUser: User | null = null;
+try {
+    const userStr = localStorage.getItem('user');
+    if (userStr) {
+        storedUser = JSON.parse(userStr);
+    }
+} catch (e) {
+    console.error('Failed to parse user from localStorage', e);
+    // Optionally clear corrupted data
+    localStorage.removeItem('user');
+}
 
 const initialState: AuthState = {
-    user: storedUser ? JSON.parse(storedUser) : null,
+    user: storedUser,
     token: storedToken ? storedToken : null,
     loading: false,
     error: null,
@@ -39,11 +49,11 @@ export const loginUser = createAsyncThunk(
                 password: credentials.password,
             });
             return response.data;
-        } catch (err: any) {
+        } catch (err) {
             if (axios.isAxiosError(err) && err.response) {
                 return rejectWithValue(err.response.data.message || 'Login failed');
             }
-            return rejectWithValue(err.message || 'Login failed');
+            return rejectWithValue((err as Error).message || 'Login failed');
         }
     }
 );
@@ -68,9 +78,9 @@ const authSlice = createSlice({
             .addCase(loginUser.fulfilled, (state, action: PayloadAction<User>) => {
                 state.loading = false;
                 state.user = action.payload;
-                state.token = action.payload.token;
+                state.token = action.payload.accessToken;
                 localStorage.setItem('user', JSON.stringify(action.payload));
-                localStorage.setItem('token', action.payload.token);
+                localStorage.setItem('token', action.payload.accessToken);
             })
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;

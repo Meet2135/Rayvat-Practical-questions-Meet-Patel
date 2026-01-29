@@ -1,4 +1,4 @@
-# React Redux E-commerce Application
+# Rayvat Practical E-commerce Application
 
 This is a professional e-commerce application built with React, Redux Toolkit, TypeScript, and Tailwind CSS.
 It uses the [DummyJSON API](https://dummyjson.com/) for authentication and product data.
@@ -48,3 +48,18 @@ It uses the [DummyJSON API](https://dummyjson.com/) for authentication and produ
 -   `/src/pages`: Page components (Login, Home, Cart).
 -   `/src/store`: Redux store configuration.
 -   `/src/hooks`: Custom typed Redux hooks.
+
+## Screenshots
+
+### Sign In
+![Sign In](public/readme-images/sign%20in.png)
+
+### Home Page
+![Home Page](public/readme-images/home%20page.png)
+
+### Cart
+![Shopping Cart](public/readme-images/cart.png)
+
+### Checkout
+![Checkout](public/readme-images/check%20out.png)
+

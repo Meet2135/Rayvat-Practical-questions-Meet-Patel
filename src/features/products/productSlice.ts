@@ -26,7 +26,7 @@ interface ProductsState {
     total: number;
     skip: number;
     limit: number;
-    categories: Category[];
+    categories: (Category | string)[];
     loading: boolean;
     error: string | null;
     selectedCategory: string | null; // slug
@@ -54,11 +54,11 @@ export const fetchProducts = createAsyncThunk(
             }
             const response = await axios.get(url);
             return response.data;
-        } catch (err: any) {
+        } catch (err) {
             if (axios.isAxiosError(err) && err.response) {
                 return rejectWithValue(err.response.data.message || 'Failed to fetch products');
             }
-            return rejectWithValue(err.message || 'Failed to fetch products');
+            return rejectWithValue((err as Error).message || 'Failed to fetch products');
         }
     }
 );
@@ -69,8 +69,8 @@ export const fetchCategories = createAsyncThunk(
         try {
             const response = await axios.get('https://dummyjson.com/products/categories');
             return response.data;
-        } catch (err: any) {
-            return rejectWithValue(err.message || 'Failed to fetch categories');
+        } catch (err) {
+            return rejectWithValue((err as Error).message || 'Failed to fetch categories');
         }
     }
 );
